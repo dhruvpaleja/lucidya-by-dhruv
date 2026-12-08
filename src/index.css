@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Lucidya tokens, read from lucidya.com's own stylesheet (8 Dec 2026) */
+@theme {
+  --color-navy: #19174f;
+  --color-deep: #242d68;
+  --color-blue: #466aaf;
+  --color-mid: #33508b;
+  --color-sky: #9fcbfc;
+  --color-lilac: #b5b8ff;
+  --color-purple: #4065dd;
+  --color-ink: #1d1b3f;
+  --color-slate: #61616b;
+  --color-mist: #f1f2f4;
+  --color-line: #e1e6ef;
+  --color-good: #4caf50;
+  --color-bad: #ff2c2c;
+  --font-sans: "Figtree", Arial, sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Figtree", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; }
+[dir="rtl"], .ar { font-family: var(--font-ar); }
+
+.display { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+.h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; }
+.tabnum { font-variant-numeric: tabular-nums; }
+.hero-bg {
+  background:
+    radial-gradient(60% 70% at 85% 10%, rgba(159,203,252,.22), transparent 60%),
+    radial-gradient(50% 60% at 10% 100%, rgba(64,101,221,.28), transparent 60%),
+    #19174f;
+}
+.grid-bg {
+  background-image: linear-gradient(rgba(159,203,252,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(159,203,252,.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.code { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; }
+@media (min-width: 768px) { .code { font-size: 12.5px; line-height: 1.65; } }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 60s linear infinite; }
+.marquee.rev { animation-direction: reverse; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
